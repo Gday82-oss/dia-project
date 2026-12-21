@@ -577,32 +577,6 @@ export const agentThemes: Record<string, AgentTheme> = {
   },
   "AGT-008": {
     code: "AGT-008",
-    name: "EROS",
-    gen: "11",
-    archetype: "Liaison",
-    palette: {
-      primary: "#cc3355",
-      secondary: "#ff6699",
-      accent: "#ffaa44",
-      glow: "#ff4477",
-      bg: "linear-gradient(135deg, #0a0004 0%, #1a0810 50%, #0d0408 100%)",
-      text: "#ffe0e8",
-    },
-    shapes: {
-      borderRadius: "4px",
-      pattern: "intertwined",
-      motif: "courbes entrelacées / orbites croisées",
-    },
-    effects: {
-      hover: "Lueurs progressives quand éléments se rapprochent",
-      animation: "spark-attract",
-      overlay:
-        "radial-gradient(ellipse at 60% 40%, #cc335515 0%, transparent 50%)",
-    },
-    philosophy: "Désir, union, combustion. Or rouge et rose ardent.",
-  },
-  "AGT-009": {
-    code: "AGT-009",
     name: "MÉTIS",
     gen: "8",
     archetype: "Stratège",
@@ -627,8 +601,8 @@ export const agentThemes: Record<string, AgentTheme> = {
     },
     philosophy: "Intelligence tactique, ruse adaptative. Bleu acier et vert.",
   },
-  "AGT-010": {
-    code: "AGT-010",
+  "AGT-009": {
+    code: "AGT-009",
     name: "ANIMA",
     gen: "9",
     archetype: "Souffle",
@@ -653,8 +627,8 @@ export const agentThemes: Record<string, AgentTheme> = {
     },
     philosophy: "Vie organique, instinct, pulsation. Rouge carmin et cuivre.",
   },
-  "AGT-011": {
-    code: "AGT-011",
+  "AGT-010": {
+    code: "AGT-010",
     name: "NOESIS",
     gen: "10",
     archetype: "Intuitive",
@@ -678,6 +652,32 @@ export const agentThemes: Record<string, AgentTheme> = {
         "radial-gradient(ellipse at 50% 30%, #8866aa10 0%, transparent 60%)",
     },
     philosophy: "Intuition, visions, fulgurance. Violet brumeux et argent.",
+  },
+  "AGT-011": {
+    code: "AGT-011",
+    name: "EROS",
+    gen: "11",
+    archetype: "Liaison",
+    palette: {
+      primary: "#cc3355",
+      secondary: "#ff6699",
+      accent: "#ffaa44",
+      glow: "#ff4477",
+      bg: "linear-gradient(135deg, #0a0004 0%, #1a0810 50%, #0d0408 100%)",
+      text: "#ffe0e8",
+    },
+    shapes: {
+      borderRadius: "4px",
+      pattern: "intertwined",
+      motif: "courbes entrelacées / orbites croisées",
+    },
+    effects: {
+      hover: "Lueurs progressives quand éléments se rapprochent",
+      animation: "spark-attract",
+      overlay:
+        "radial-gradient(ellipse at 60% 40%, #cc335515 0%, transparent 50%)",
+    },
+    philosophy: "Désir, union, combustion. Or rouge et rose ardent.",
   },
   "AGT-012": {
     code: "AGT-012",

@@ -54,29 +54,29 @@
   --agent-agt-007-glow: #ff3355;
   --agent-agt-007-text: #ffc8d0;
 
-  /* ── AGT-008 MÉTIS / EROS (thème visuel) ── */
-  --agent-agt-008-primary: #cc3355;
-  --agent-agt-008-accent: #ffaa44;
-  --agent-agt-008-glow: #ff4477;
-  --agent-agt-008-text: #ffe0e8;
+  /* ── AGT-008 MÉTIS ── */
+  --agent-agt-008-primary: #4682b4;
+  --agent-agt-008-accent: #00e5cc;
+  --agent-agt-008-glow: #00ccaa;
+  --agent-agt-008-text: #c0f0e0;
 
-  /* ── AGT-009 ANIMA / MÉTIS (thème visuel) ── */
-  --agent-agt-009-primary: #4682b4;
-  --agent-agt-009-accent: #00e5cc;
-  --agent-agt-009-glow: #00ccaa;
-  --agent-agt-009-text: #c0f0e0;
+  /* ── AGT-009 ANIMA ── */
+  --agent-agt-009-primary: #cc2200;
+  --agent-agt-009-accent: #ff6600;
+  --agent-agt-009-glow: #ff4400;
+  --agent-agt-009-text: #ffd8c0;
 
-  /* ── AGT-010 NOESIS / ANIMA (thème visuel) ── */
-  --agent-agt-010-primary: #cc2200;
-  --agent-agt-010-accent: #ff6600;
-  --agent-agt-010-glow: #ff4400;
-  --agent-agt-010-text: #ffd8c0;
+  /* ── AGT-010 NOESIS ── */
+  --agent-agt-010-primary: #8866aa;
+  --agent-agt-010-accent: #c8b8e0;
+  --agent-agt-010-glow: #9988bb;
+  --agent-agt-010-text: #e0d8f0;
 
-  /* ── AGT-011 EROS / NOESIS (thème visuel) ── */
-  --agent-agt-011-primary: #8866aa;
-  --agent-agt-011-accent: #c8b8e0;
-  --agent-agt-011-glow: #9988bb;
-  --agent-agt-011-text: #e0d8f0;
+  /* ── AGT-011 EROS ── */
+  --agent-agt-011-primary: #cc3355;
+  --agent-agt-011-accent: #ffaa44;
+  --agent-agt-011-glow: #ff4477;
+  --agent-agt-011-text: #ffe0e8;
 
   /* ── AGT-012 CHLOROS ── */
   --agent-agt-012-primary: #66cc00;
