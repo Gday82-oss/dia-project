@@ -1,7 +1,13 @@
 # Dia — Plan : le Système Dia, douze agents IA autonomes
 
 Créé le 2026-11-11, réorienté le même jour. Dépôt : `Gday82-oss/dia-project` (branche `main`).
-Statut : **plan à valider — le code des agents n'est pas encore modifié.**
+Mis à jour le 2026-12-21. Statut : **rangement terminé, étape 1 pas commencée — les douze agents renvoient toujours des résultats simulés.**
+
+## À faire maintenant
+
+1. Guillaume : fusionner la demande « Range et actualise le projet » (elle contient la n° 12).
+2. Guillaume : sur github.com, supprimer les vieilles branches et corriger la description du dépôt.
+3. Guillaume : choisir l'IA des agents (décision 1). C'est le seul blocage de l'étape 1.
 
 ## Objectif
 
@@ -26,12 +32,11 @@ Les agents **observent et proposent**, ils ne modifient rien seuls. Ils peuvent 
 - Tables `agentTasks`, `agentLogs`, `agentMetrics` : en place, mais les services n'utilisent pas `agentTasks`.
 - Métriques `efficiency / health / load` : chiffres fixes écrits dans le code, affichés comme s'ils étaient mesurés.
 - Dashboard : un bouton « tout exécuter », aucun affichage de résultat.
-- Le README mentionne `.env.example`, absent du dépôt.
-- Un seul test. CI en place : typecheck, prettier, build, vitest.
+- Tests : la déconnexion et la cohérence des données des agents (nom, thème, portrait). CI en place : typecheck, prettier, build, vitest.
 
 ## Décisions encore ouvertes
 
-1. **Quelle IA et quelle clé ?** Décidé le 2026-11-11 : les agents tournent avec Claude. Reste à choisir la clé et à brancher `llm.ts` dessus. **Bloquant pour l'étape 1.**
+1. **Quelle IA et quelle clé ?** Décidé le 2026-11-11 : les agents tournent avec Claude. Le 2026-11-12, Guillaume a demandé si c'était possible sans rien dépenser : pas avec l'API Claude, mais oui avec une IA à palier gratuit, au prix de réponses moins bonnes. La question est restée sans réponse. Dans les deux cas, le modèle sera réglable (`LLM_MODEL`). **Bloquant pour l'étape 1.**
 2. **Où tourne l'app ?** Des agents qui se réveillent seuls ont besoin d'un serveur allumé en permanence (pas seulement le front sur Netlify).
 3. **Budget IA mensuel maximal** à ne pas dépasser.
 
@@ -41,7 +46,7 @@ Décidé : les agents agissent d'abord sur les projets de Guillaume (réponse du
 
 ## Rangement du dépôt (2026-11-12)
 
-Fait en deux demandes de fusion : n° 11 (`chore/rangement-depot`, fusionnée le 2026-11-12) puis `chore/organisation-projet`.
+Fait en trois temps : n° 11 (fusionnée le 2026-11-12), n° 12 (`chore/organisation-projet`, restée ouverte), puis la demande du 2026-12-21, qui reprend la n° 12 et la complète.
 
 - [x] Supprimer le code jamais utilisé (54 fichiers) : page `ComponentShowcase`, `DashboardLayout`, `ManusDialog`, `Map`, 42 composants shadcn non utilisés, `useMobile`, l'ancien `server/index.ts`, et les aides Manus sans appelant (`map`, `dataApi`, `imageGeneration`, `voiceTranscription`, `storage`)
 - [x] Supprimer les traces d'outils : `.emergent/`, `.gitconfig`, trois `.gitkeep`
@@ -54,11 +59,20 @@ Fait en deux demandes de fusion : n° 11 (`chore/rangement-depot`, fusionnée le
 - [x] Ajouter dans `docs/agents/` la présentation des 12 agents qui n'existait que dans le projet Claude
 - [x] Ajouter `docs/README.md` (sommaire des documents)
 - [x] Créer `.env.example`
-- [ ] Supprimer les 7 vieilles branches (voir ci-dessous) — refusé depuis une session Claude, à faire sur github.com, page « Branches »
+- [ ] Supprimer les vieilles branches (voir ci-dessous) — refusé depuis une session Claude, à faire sur github.com, page « Branches »
 - [ ] Corriger la description du dépôt sur github.com (elle dit encore « Site vitrine… ») — même raison
-- [ ] Retirer de `package.json` les dépendances devenues inutiles — à faire depuis le PC : demande `pnpm install` pour régénérer le fichier de verrouillage
+- [x] Retirer de `package.json` les 40 dépendances inutiles, dont `vite-plugin-manus-runtime` (2026-12-21)
+- [x] Comparer les 12 documents du PC avec le dépôt : contenu identique, rien à ajouter (2026-12-21)
+- [x] Dire dans `docs/README.md` quel document fait foi quand ils se contredisent (2026-12-21)
 
-Gardé volontairement bien que non utilisé aujourd'hui : `server/_core/llm.ts` (étape 1), `AIChatBox` et les composants `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Label`, `Dialog`, `Separator`, `Tooltip` (décrits dans le design system), `useAgent`, `shared/types.ts`, `drizzle/relations.ts`. Le greffon `vite-plugin-manus-runtime` reste aussi, jusqu'au nettoyage des dépendances.
+### Corrigé en rangeant (2026-12-21)
+
+- [x] MÉTIS, ANIMA, NOESIS et EROS s'affichaient avec le portrait, les couleurs et le rythme d'un autre agent
+- [x] Les portraits étaient chargés depuis des liens Manus qui expirent le 2027-01-01 : ils viennent maintenant de `client/public/images/avatars/`
+- [x] La page d'accueil plantait (« Invalid URL ») quand `VITE_OAUTH_PORTAL_URL` n'était pas définie
+- [ ] Deux textures de fond, très discrètes, viennent encore de Manus et disparaîtront le 2027-01-01 (`Canon.tsx`, `Fractal.tsx`). Les enregistrer avant dans `client/public/images/`, ou les retirer
+
+Gardé volontairement bien que non utilisé aujourd'hui : `server/_core/llm.ts` (étape 1), `AIChatBox` et les composants `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Label`, `Dialog`, `Separator`, `Tooltip` (décrits dans le design system), `useAgent`, `shared/types.ts`, `drizzle/relations.ts`.
 
 Branches à supprimer (validé par Guillaume le 2026-11-12). Pour en restaurer une ensuite : `git push origin <identifiant>:refs/heads/<nom>`.
 
@@ -72,6 +86,8 @@ Branches à supprimer (validé par Guillaume le 2026-11-12). Pour en restaurer u
 | `copilot/create-readme-for-full-stack` | `3de0ff0`   | reste non fusionné : retouche du README (20 fév.) |
 | `copilot/fix-run-failed-checks`        | `9b71d25`   | reste non fusionné : correctif CI refait depuis   |
 
+`chore/organisation-projet` (`264e370`) pourra être supprimée aussi, une fois la demande du 2026-12-21 fusionnée.
+
 La branche `gh-pages` (appli Le Conseil Dia) est gardée.
 
 **Preuve :** la CI (typecheck, prettier, build, tests) passe sur chaque demande de fusion.
@@ -79,14 +95,14 @@ La branche `gh-pages` (appli Le Conseil Dia) est gardée.
 ### Où se trouve quoi
 
 - **GitHub** (`Gday82-oss/dia-project`) : la référence. Code, documents (`docs/`), plan (`tasks/`).
-- **Projet Claude « Dia »** : synchronisé avec GitHub, plus une copie de travail de `tasks/todo.md`, `tasks/lessons.md` et `design/direction-la-faille.md`.
+- **Projet Claude « Dia »** : copie de `tasks/todo.md`, `tasks/lessons.md` et `design/direction-la-faille.md`, plus les documents privés, qui ne vont pas dans ce dépôt public.
 - **PC** (`Bureau/Doc Guillaume/Agent_Système dia`) : copie des documents `docs/`, datée dans son `LISEZ-MOI.md`.
 
 ---
 
 ## Étape 0 — Base saine
 
-- [ ] Vérifier que `pnpm check`, `pnpm test` et `pnpm build` passent sur `main`
+- [x] Vérifier que `pnpm check`, `pnpm test` et `pnpm build` passent (2026-12-21, sur la branche de rangement)
 - [x] Créer `.env.example`
 - [x] Ajouter `tasks/todo.md` et `tasks/lessons.md` dans le dépôt
 - [ ] Travailler sur une branche `feat/systeme-autonome`, jamais directement sur `main`
@@ -175,14 +191,14 @@ Onboarding initiatique, gamification, sound design, SEO, offre commerciale. À r
 
 ## Suivi
 
-| Étape               | Statut                                                  | Preuve                 |
-| ------------------- | ------------------------------------------------------- | ---------------------- |
-| Rangement du dépôt  | n° 11 fusionnée ; `chore/organisation-projet` à valider | CI verte le 2026-11-12 |
-| 0 Base saine        | à faire                                                 |                        |
-| 1 Cerveau           | à faire                                                 |                        |
-| 2 Outils            | à faire                                                 |                        |
-| 3 Boucle et mémoire | à faire                                                 |                        |
-| 4 Dialogue          | à faire                                                 |                        |
-| 5 Déclencheurs      | à faire                                                 |                        |
-| 6 Les douze         | à faire                                                 |                        |
-| 7 Garde-fous        | à faire                                                 |                        |
+| Étape               | Statut                                     | Preuve                        |
+| ------------------- | ------------------------------------------ | ----------------------------- |
+| Rangement du dépôt  | fait, demande du 2026-12-21 à fusionner    | contrôles verts le 2026-12-21 |
+| 0 Base saine        | presque fini : reste la branche de travail |                               |
+| 1 Cerveau           | à faire                                    |                               |
+| 2 Outils            | à faire                                    |                               |
+| 3 Boucle et mémoire | à faire                                    |                               |
+| 4 Dialogue          | à faire                                    |                               |
+| 5 Déclencheurs      | à faire                                    |                               |
+| 6 Les douze         | à faire                                    |                               |
+| 7 Garde-fous        | à faire                                    |                               |
